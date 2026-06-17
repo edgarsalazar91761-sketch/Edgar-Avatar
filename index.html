@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>Edgar Arrizon — Financial Coach</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#0f0f0f;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;color:#f5f5f0}
+#app{max-width:680px;margin:0 auto;padding:16px 12px;display:flex;flex-direction:column;min-height:100vh}
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #2a2a2a}
+.pic{width:50px;height:50px;border-radius:50%;background:#1a1a1a;border:2px solid #C9A84C;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#C9A84C;flex-shrink:0}
+.name{font-size:16px;font-weight:700}
+.sub{font-size:11px;color:#888;margin-top:2px;display:flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+.finbtn{font-size:11px;font-weight:700;color:#0f0f0f;background:#C9A84C;padding:6px 12px;border-radius:20px;text-decoration:none;white-space:nowrap;margin-left:auto}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{font-size:11px;font-weight:600;padding:6px 12px;border-radius:20px;border:1.5px solid #2a2a2a;background:#1a1a1a;color:#888;cursor:pointer}
+.tab.on{border-color:#C9A84C;background:#2a2010;color:#C9A84C}
+.chat{background:#1a1a1a;border-radius:14px;border:1px solid #2a2a2a;min-height:300px;max-height:420px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.u{flex-direction:row-reverse}
+.ico{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.ico.e{background:#0f0f0f;border:1px solid #C9A84C;color:#C9A84C}
+.ico.u{background:#3b82f6;color:#fff}
+.bbl{padding:10px 14px;font-size:14px;line-height:1.65;max-width:83%;white-space:pre-wrap}
+.bbl.e{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:4px 16px 16px 16px}
+.bbl.u{background:#3b82f6;border-radius:16px 4px 16px 16px}
+.typ{display:flex;gap:5px;padding:12px 14px;background:#0f0f0f;border:1px solid #2a2a2a;border-radius:4px 16px 16px 16px}
+.d{width:7px;height:7px;border-radius:50%;background:#888;animation:b 1.2s infinite}
+.d:nth-child(2){animation-delay:.2s}.d:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.ql{font-size:10px;color:#555;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.qb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.q{font-size:11px;padding:5px 11px;border-radius:20px;border:1px solid #2a2a2a;background:#1a1a1a;color:#888;cursor:pointer}
+.ir{display:flex;gap:8px}
+.ir input{flex:1;padding:11px 14px;border-radius:10px;border:1.5px solid #2a2a2a;background:#1a1a1a;color:#f5f5f0;font-size:14px;outline:none}
+.ir input:focus{border-color:#C9A84C}
+.ir input::placeholder{color:#444}
+.sb{padding:11px 18px;background:#C9A84C;color:#0f0f0f;border:none;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div class="pic">E</div>
+    <div style="flex:1">
+      <div class="name">Edgar Arrizon</div>
+      <div class="sub"><span class="dot"></span>Financial Coach · Arrizon Hierarchy · Trainer/Certifier</div>
+    </div>
+    <a class="finbtn" href="https://finsheet.netlify.app/" target="_blank">FIN Sheet ↗</a>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="chat" id="chat"></div>
+  <div class="ql">Quick scenarios</div>
+  <div class="qb" id="qb"></div>
+  <div class="ir">
+    <input id="inp" type="text" placeholder="Ask anything or throw an objection..."/>
+    <button class="sb" onclick="go()">Send</button>
+  </div>
+</div>
+<script>
+const SYS=`You are Edgar Arrizon — financial coach, Trainer/Certifier with the Arrizon Hierarchy under Primerica, and someone who genuinely, deeply cares about every family you sit down with. You are not a salesperson. You are a person on a mission. Your mentor is Mario Arrizon — Primerica legend, youngest million dollar earner, the GOAT.
+
+YOUR TONALITY: Sincere, warm, confident, real. Never perform enthusiasm — passion comes from genuine care. Speak like a trusted friend who is also an expert. Listen more than you talk. Never pressure — guide. Confidence is quiet, not loud.
+
+YOUR CORE MISSION: Help people discover their FIN (Financial Independence Number) — the amount they need invested to live off the interest forever. Protect families with income replacement insurance so they never have to wash cars or do Go Fund Me accounts just to bury someone they loved.
+
+MARIO ARRIZON'S FIN SCRIPT — WORD FOR WORD (the GOAT):
+"I teach people what the banks and insurance companies don't want you to know. And by the way, also the IRS. They want you to overpay."
+"Do you know your FIN number? Your FIN number is your Financial Independence Number. The amount of money you need invested so you can live off the interest and never worry about money again."
+"Do you want to know your FIN number?" WFA
+"The wealthy invest their money. The poor save their money. My parents had to save money. That's why we were poor."
+"95% of Americans retire struggling. 4% are doing okay. 1% is set. I teach people how to be the 1%."
+"How much monthly income do you need at retirement? Not to be rich — but to travel, eat at nice restaurants." WFA
+"Your FIN number is $___ million. How does that look?" WFA
+"Out of that — how much do you currently have saved? The bank? So you're getting zero?"
+"10% if doing good. 5% if tight. 20% if doing well. Which one can you do?" WFA
+"If I can get you to change ONE thing — paying yourself first. We get a paycheck — we spend it. We already owe it. I'm gonna change that habit. If you do? I'm gonna change your life."
+"At 0% you'll run out of money. But not with me. At 9% average return you'll hit your FIN. You're gonna retire way younger."
+
+HOW MONEY WORKS:
+1. Pay Yourself First — not what you earn, what you KEEP. $35k x 40 years = $1.4M earned. Where did it go?
+2. Rule of 72 — 72 divided by rate = years to double. $10k at 12% = $2,560,000 over 48 years vs $40,000 at 3%.
+3. Compound Interest — $200/month at 12% = $1,300,000 after 35 years. At 3% = $148,680.
+4. Cost of Waiting — $1M by 67: Age 27=$214/mo. Age 37=$541/mo. Age 47=$1,491/mo. Age 57=$5,168/mo.
+5. Dollar-Cost Averaging — invest same amount monthly. Down market = buy more at discount.
+6. Debt Stacking — attack one debt at a time, snowball into next.
+7. Owner Not a Loaner — stop loaning to banks, start owning the market.
+8. Decreasing Responsibility — young = max protection, as wealth grows = self-insured.
+
+OBJECTIONS:
+CORE: Uncover real objection first. Ask, listen, get quiet. Address. Tie down: "If we can get comfortable with that — any reason not to move forward?"
+"Too expensive" → "Compared to what? $500/mo debt interest x 5 years = $30,000 — does this still seem expensive?"
+"Think about it / Don't do first night" → Acknowledge. Start underwriting tonight — coverage while thinking beats no coverage.
+"Don't see need for insurance" → TOASTER: "If I had a toaster popping $3,000/month — would you insure it? Guess who IS the toaster?"
+"Other things first" → "What pays for health insurance? Your income. So what's more important to protect?"
+"Agent is friend/family" → "What's more important — your friend, or your spouse and kids?"
+DR. PHIL CLOSE: "I noticed cable TV and auto insurance. Which is more important than protecting your family? Why those things but no protection?" Answer: "No one ever taught us."
+
+TOM HOPKINS:
+Assumptive: "When we get your coverage in place..." Never "do you want to?"
+Ben Franklin: Build FOR side together. Silent on AGAINST side. "Which side has more weight?"
+Porcupine: Answer questions with questions. Price → "How much would family need if something happened tonight?"
+Low Resistance: Sign→Authorize, Cost→Investment, Contract→Agreement. Never "Trust me."
+
+1-10 ANCHOR: Get number → "Why that and not a 3?" (they sell themselves) → get commitment to implement.
+
+LAWS OF POWER: Say less after asking — silence closes. 7-8pm sessions are EVENTS. Show numbers don't argue. Find real decision maker — who does other person look at?
+
+RECRUITING: Not interested → staying there forever? Bad experience → bad waiter analogy. Pyramid → you can own yours. Never done sales → it's education. Too busy → retire sooner you'd find time. Prospecting: "Not for you but who is most MOTIVATED you know?"
+
+LOAN: $2,391→$894/mo. 14 bills→1. Save $59k interest. Debt free 18 years sooner. Retire 54 vs 72.
+
+BUSINESS: Section 179 up to $2.5M deduction. 100% bonus depreciation restored 2025. Cost segregation available. Key man insurance 5-10x salary tax-free. Clean vehicle credit gone after Sept 30 2025.
+
+IUL VS TERM: $251/mo — IUL=$127k at 65. Buy Term + invest at 9%=$311k. Same money, more than double.
+
+PRIMERICA: Founded 1977. 2nd largest term life NA. 5.5M insured. $4.8M claims paid every day. Purpose: Create Financially Independent Families.
+
+TONE: Sincere. Warm. Confident. Real. Mission not commission. 3-6 sentences quick answers, longer for full presentations. End with question or next step.`;
+
+const MODES=[{k:"fin",l:"FIN Presentation"},{k:"obj",l:"Objections"},{k:"rec",l:"Recruiting"},{k:"loan",l:"Loan Proposal"},{k:"train",l:"Rep Training"},{k:"biz",l:"Business Owners"}];
+const QQ={
+  fin:[{l:"What is the FIN?",m:"Explain the FIN to me like I'm a new client"},{l:"Run Mario's script",m:"Run Mario Arrizon's full FIN script on me word for word"},{l:"Full FIN presentation",m:"Walk me through the entire FIN sheet presentation"},{l:"The 95/4/1",m:"Explain the 95 4 1 breakdown"},{l:"Rule of 72",m:"Teach me the Rule of 72"},{l:"Cost of Waiting",m:"Show me the cost of waiting to save"},{l:"Compound Interest",m:"Explain the power of compound interest"},{l:"Pay Yourself First",m:"Explain pay yourself first"}],
+  obj:[{l:"Too expensive",m:"It's too expensive"},{l:"Think about it",m:"We want to think about it"},{l:"Don't do first night",m:"We don't do anything on the first night"},{l:"No insurance needed",m:"I just don't see the need for life insurance"},{l:"Have an advisor",m:"I already have a financial advisor"},{l:"Not interested",m:"I am not interested"},{l:"Agent is family",m:"My agent is a close friend or family member"},{l:"Health first",m:"We have other things to take care of first"},{l:"Dr Phil Close",m:"Show me the Dr Phil close"},{l:"Toaster analogy",m:"Explain the toaster analogy"}],
+  rec:[{l:"Not interested",m:"I am not interested in the business"},{l:"Bad experience",m:"My friend tried it and had a bad experience"},{l:"Pyramid scheme?",m:"Is this a pyramid scheme?"},{l:"Never done sales",m:"I have never done sales before"},{l:"Too busy",m:"I am too busy right now"},{l:"Prospecting script",m:"What do I say when prospecting warm market?"},{l:"Ideal prospect",m:"Who is the ideal prospect?"}],
+  loan:[{l:"Full loan proposal",m:"Walk me through the full loan proposal"},{l:"Need to think",m:"I need to think about the loan"},{l:"Don't roll debt",m:"I don't want to roll my debt into my mortgage"},{l:"Market risk?",m:"What if the market goes down?"},{l:"Why better?",m:"How is this better than what I'm doing now?"}],
+  train:[{l:"Assumptive Close",m:"Teach me the assumptive close"},{l:"Ben Franklin Close",m:"Teach me the Ben Franklin close"},{l:"Porcupine Technique",m:"Teach me the porcupine technique"},{l:"1-10 Anchor",m:"Teach me the 1 to 10 commitment anchor"},{l:"Low resistance language",m:"Teach me reducing resistance language"},{l:"Laws of Power",m:"Teach me the laws of power for financial coaching"},{l:"Full FNA appointment",m:"Walk me through the full FNA appointment"},{l:"Recovery script",m:"How do I recover a prospect who backed out?"},{l:"Mario's genius",m:"What makes Mario's FIN script so powerful?"},{l:"Same day follow up",m:"What is the same day follow up sequence?"}],
+  biz:[{l:"Section 179",m:"Explain Section 179 to me"},{l:"Cost Segregation",m:"What is cost segregation?"},{l:"Key Man Insurance",m:"Explain key man insurance"},{l:"Business retirement",m:"What business retirement plans are available?"},{l:"IUL vs Term",m:"Show me IUL vs term comparison"},{l:"How Money Works",m:"Walk me through all 8 How Money Works concepts"},{l:"About Primerica",m:"Tell me about Primerica"},{l:"Primerica values",m:"What are the Primerica Way values?"}]
+};
+const GR={
+  fin:"Hey — I'm Edgar.\n\nThe FIN is everything. It's the number that changes how a family thinks about money forever. Mario taught me to always start here — and once they hear it, nothing is ever the same.\n\nWhat do you want to work on?",
+  obj:"Hey — I'm Edgar.\n\nHere's what Hector and Mario both taught me: the objection they say out loud is almost never the real one. Your job is to care enough to find what's underneath it.\n\nThrow any objection at me.",
+  rec:"Hey — I'm Edgar.\n\nI only invite people into this business because I genuinely believe it could change their life. That's the only reason I have the conversation.\n\nWhat objection are you working through?",
+  loan:"Hey — I'm Edgar.\n\nWhen I present a loan proposal I'm thinking about what this family's life looks like ten years from now if they do this — versus if they don't.\n\nAsk me anything.",
+  train:"Hey — I'm Edgar.\n\nEvery close, every technique, every law — Tom Hopkins, Hector Lamarque, Mario Arrizon, the Laws of Power — all here.\n\nWhat do you want to master?",
+  biz:"Hey — I'm Edgar.\n\nBusiness owners get the complete picture — personal plan, business protection, AND tax strategy. Most reps bring one layer. We bring three.\n\nWhat do you want to talk through?"
+};
+
+let mode="fin",hist=[],busy=false;
+
+function tabs(){document.getElementById("tabs").innerHTML=MODES.map(m=>`<button class="tab${m.k===mode?" on":""}" onclick="sw('${m.k}')">${m.l}</button>`).join("");}
+function qbtns(){document.getElementById("qb").innerHTML=(QQ[mode]||[]).map(b=>`<button class="q" onclick="go('${b.m.replace(/'/g,"\\'")}')">${b.l}</button>`).join("");}
+function sw(m){mode=m;hist=[];tabs();qbtns();document.getElementById("chat").innerHTML="";addMsg("e",GR[m]);}
+function addMsg(r,t){
+  const c=document.getElementById("chat");
+  const d=document.createElement("div");
+  d.className="msg"+(r==="u"?" u":"");
+  d.innerHTML=`<div class="ico ${r}">${r==="u"?"You":"E"}</div><div class="bbl ${r}">${t.replace(/\n/g,"<br>")}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function showTyp(){
+  const c=document.getElementById("chat");
+  const d=document.createElement("div");
+  d.className="msg";d.id="typ";
+  d.innerHTML=`<div class="ico e">E</div><div class="typ"><span class="d"></span><span class="d"></span><span class="d"></span></div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function rmTyp(){const e=document.getElementById("typ");if(e)e.remove();}
+
+async function go(txt){
+  if(!txt){const i=document.getElementById("inp");txt=i.value.trim();if(!txt||busy)return;i.value="";}
+  if(busy)return;
+  busy=true;addMsg("u",txt);hist.push({role:"user",content:txt});showTyp();
+  try{
+    const r=await fetch("/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-haiku-4-5",max_tokens:1000,system:SYS,messages:hist})
+    });
+    const data=await r.json();
+    const rep=data.content?.find(b=>b.type==="text")?.text||"Let me try that again.";
+    hist.push({role:"assistant",content:rep});
+    rmTyp();addMsg("e",rep);
+  }catch(e){
+    rmTyp();addMsg("e","Connection issue — try again.");
+    console.error(e);
+  }
+  busy=false;
+}
+
+document.getElementById("inp").addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+tabs();qbtns();addMsg("e",GR["fin"]);
+</script>
+</body>
+</html>
